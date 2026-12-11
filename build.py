@@ -89,9 +89,9 @@ def main():
         posts.append((meta, url))
     posts.sort(key=lambda x: x[0]["date"], reverse=True)
     items = "".join(f'<li><a href="{u}"><time>{m["date"]}</time><h3>{html.escape(m["title"])}</h3><p>{html.escape(m.get("summary",""))}</p></a></li>' for m, u in posts)
-    home = f"""<section class="hero"><div class="eyebrow">1IN SAJANG ARCHIVE</div><h1>{NAME} <span>자료실</span></h1><p>6년째 혼자 사업하는 사장의 돈·일 노트입니다. 인스타그램 카드뉴스에서 약속한 정리본이 여기에 쌓여요.</p></section>
+    home = f"""<section class="hero"><div class="eyebrow">1IN SAJANG ARCHIVE</div><h1>{NAME} <span>자료실</span></h1><p>7년째 혼자 사업하는 사장의 돈·일 노트입니다. 인스타그램 카드뉴스에서 약속한 정리본이 여기에 쌓여요.</p></section>
 <ul class="cards">{items}</ul>{CTA}"""
-    (ROOT / "index.html").write_text(page(f"{NAME} 자료실 | 1인 사업·부업 노트", "6년째 혼자 사업하는 사장의 돈·일 노트. 체크리스트와 템플릿 자료실.", home, f"{SITE}/"), encoding="utf-8")
+    (ROOT / "index.html").write_text(page(f"{NAME} 자료실 | 1인 사업·부업 노트", "7년째 혼자 사업하는 사장의 돈·일 노트. 체크리스트와 템플릿 자료실.", home, f"{SITE}/"), encoding="utf-8")
     urls = [f"{SITE}/"] + [u for _, u in posts]
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
