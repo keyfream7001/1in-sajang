@@ -13,44 +13,7 @@ INSTA = "https://www.instagram.com/1in.sajang/"
 ROOT = pathlib.Path(__file__).parent
 AVATAR = "assets/avatar.jpg"
 
-CSS = """
-:root{--y:#FFD84D;--k:#111;--g:#666;--line:#eee}
-*{box-sizing:border-box}
-body{margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1a1a1a;background:#fff;line-height:1.75;word-break:keep-all}
-a{color:inherit}
-header{background:var(--k);color:#fff}
-.bar{max-width:760px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:18px}
-.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--y)}
-.brand small{display:block;font-weight:500;font-size:12px;opacity:.7}
-.follow{background:var(--y);color:#111;text-decoration:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px}
-main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
-h1{font-size:34px;line-height:1.3;letter-spacing:-.5px;margin:0 0 12px}
-.meta{color:var(--g);font-size:14px;margin-bottom:28px}
-.lead{font-size:18px;color:#333}
-h2{font-size:24px;margin:48px 0 12px;padding-top:8px;border-top:3px solid var(--k)}
-table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0;display:block;overflow-x:auto}
-th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
-th{background:#faf7ec;font-weight:700;white-space:nowrap}
-ul,ol{padding-left:22px}li{margin:6px 0}
-li.task{list-style:none;margin-left:-22px}
-li.task input{margin-right:8px;transform:scale(1.2)}
-blockquote,.note{background:#faf7ec;border-radius:12px;padding:14px 18px;margin:20px 0}
-.cta{margin-top:56px;background:var(--k);color:#fff;border-radius:16px;padding:28px 24px;display:flex;gap:18px;align-items:center}
-.cta img{width:64px;height:64px;border-radius:50%;border:3px solid var(--y);flex-shrink:0}
-.cta b{color:var(--y)}
-.cta a{display:inline-block;margin-top:10px;background:var(--y);color:#111;text-decoration:none;font-weight:800;padding:8px 16px;border-radius:999px}
-.cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.cards li{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.cards a{text-decoration:none}
-.cards h3{margin:0 0 6px;font-size:20px}
-.cards p{margin:0;color:#555;font-size:15px}
-.cards time{color:var(--g);font-size:13px}
-.hero{background:var(--k);color:#fff;border-radius:18px;padding:32px 26px;margin-bottom:36px}
-.hero h1 span{color:var(--y)}
-.hero p{color:#ccc;margin:0}
-footer{border-top:1px solid var(--line);color:var(--g);font-size:13px;text-align:center;padding:28px 20px}
-"""
+CSS = ""  # styles live in assets/site.css
 
 def page(title, desc, body, url, og_type="website"):
     return f"""<!doctype html>
@@ -67,7 +30,7 @@ def page(title, desc, body, url, og_type="website"):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{AVATAR}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<style>{CSS}</style>
+<link rel="stylesheet" href="{SITE}/assets/site.css?v=3">
 <!-- AdSense 승인 후 여기에 스크립트 추가 -->
 </head>
 <body>
@@ -94,10 +57,23 @@ def to_html(md):
     out = re.sub(r"<li>\[ \]\s*", '<li class="task"><input type="checkbox" aria-label="체크"> ', out)
     out = re.sub(r"<li>\[x\]\s*", '<li class="task"><input type="checkbox" checked aria-label="체크"> ', out)
     out = out.replace("<p><em>", '<p class="note"><em>', 1) if "<p><em>" in out else out
+    def lab(m):
+        t = m.group(0)
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", t, re.S)]
+        def row(r):
+            i = [0]
+            def cell(c):
+                k = i[0]; i[0] += 1
+                return f'<td data-label="{html.escape(heads[k]) if k < len(heads) else ""}"' 
+            return re.sub(r"<td(?=[ >])", cell, r.group(0))
+        t = re.sub(r"<tr>.*?</tr>", row, t, flags=re.S)
+        t = re.sub(r"(<td[^>]*>)(.*?)(</td>)", lambda m: f"{m.group(1)}<span>{m.group(2)}</span>{m.group(3)}", t, flags=re.S)
+        return f'<div class="tbl">{t}</div>'
+    out = re.sub(r"<table>.*?</table>", lab, out, flags=re.S)
     return out
 
 CTA = f"""<div class="cta"><img src="{SITE}/{AVATAR}" alt="">
-<div><b>매일 저녁 8시</b>, 1인 사업 돈·일 이야기를 카드뉴스로 올려요.<br>게시물에 댓글로 <b>'자료'</b>를 남기면 이런 정리본을 보내드려요.<br>
+<div><b>매일 저녁 8시</b>, 1인 사업 돈·일 이야기를 카드뉴스로 올려요.<br>게시물에 <b>아무 댓글</b>이나 남기면 이런 정리본을 DM으로 보내드려요.<br>
 <a href="{INSTA}">@1in.sajang 팔로우하기</a></div></div>"""
 
 def main():
@@ -113,7 +89,7 @@ def main():
         posts.append((meta, url))
     posts.sort(key=lambda x: x[0]["date"], reverse=True)
     items = "".join(f'<li><a href="{u}"><time>{m["date"]}</time><h3>{html.escape(m["title"])}</h3><p>{html.escape(m.get("summary",""))}</p></a></li>' for m, u in posts)
-    home = f"""<section class="hero"><h1>{NAME} <span>자료실</span></h1><p>6년째 혼자 사업하는 사장의 돈·일 노트입니다. 인스타그램 카드뉴스에서 약속한 정리본이 여기에 쌓여요.</p></section>
+    home = f"""<section class="hero"><div class="eyebrow">1IN SAJANG ARCHIVE</div><h1>{NAME} <span>자료실</span></h1><p>6년째 혼자 사업하는 사장의 돈·일 노트입니다. 인스타그램 카드뉴스에서 약속한 정리본이 여기에 쌓여요.</p></section>
 <ul class="cards">{items}</ul>{CTA}"""
     (ROOT / "index.html").write_text(page(f"{NAME} 자료실 | 1인 사업·부업 노트", "6년째 혼자 사업하는 사장의 돈·일 노트. 체크리스트와 템플릿 자료실.", home, f"{SITE}/"), encoding="utf-8")
     urls = [f"{SITE}/"] + [u for _, u in posts]

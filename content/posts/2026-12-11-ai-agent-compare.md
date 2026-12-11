@@ -10,7 +10,7 @@ insta: "AI 비서 4개, 뭐 쓸지 10초 만에 정해 드릴게요"
 
 ## 지금 받을 수 있는 혜택
 
-<div class="note" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b style="width:100%">초대코드·링크 바로 받기</b><a href="../../muse-codes/" style="background:#111;color:#FFD84D;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px">뮤즈 10억 토큰 코드 나눔판 →</a><a href="../../pickle-codes/" style="background:#111;color:#FFD84D;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px">피클 초대링크 나눔판 →</a></div>
+<div class="btns"><a class="btn-lg" href="../../muse-codes/"><span>●</span> 뮤즈 10억 토큰 코드 나눔판</a><a class="btn-lg" href="../../pickle-codes/"><span>●</span> 피클 초대링크 나눔판</a></div>
 
 | | 혜택 | 받는 법 |
 |---|---|---|
