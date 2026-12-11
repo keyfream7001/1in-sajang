@@ -30,7 +30,7 @@ def page(title, desc, body, url, og_type="website"):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{AVATAR}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="{SITE}/assets/site.css?v=3">
+<link rel="stylesheet" href="{SITE}/assets/site.css?v=4">
 <!-- AdSense 승인 후 여기에 스크립트 추가 -->
 </head>
 <body>
@@ -42,6 +42,7 @@ def page(title, desc, body, url, og_type="website"):
 {body}
 </main>
 <footer>© {datetime.date.today().year} {NAME} · <a href="{INSTA}">@1in.sajang</a> · <a href="{SITE}/privacy/">개인정보처리방침</a> · 이 사이트의 자료는 일반 정보이며 세무·법률 자문이 아닙니다.</footer>
+<script src="{SITE}/assets/copy.js?v=2"></script>
 </body>
 </html>
 """
