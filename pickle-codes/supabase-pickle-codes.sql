@@ -1,0 +1,3 @@
+-- 피클 초대링크 나눔판 (/pickle-codes/) — 2026-12-11 Supabase에서 실행함
+-- muse_codes와 같은 구조: 누구나 조회·등록, 투표는 pickle_vote()로만, 수정·삭제는 운영자만
+-- (실행한 SQL 원문은 muse-codes/supabase-muse-codes.sql 과 동일 패턴, 코드 형식만 영문·숫자 8~16자)
