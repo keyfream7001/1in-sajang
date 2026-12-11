@@ -10,10 +10,12 @@ insta: "AI 비서 4개, 뭐 쓸지 10초 만에 정해 드릴게요"
 
 ## 지금 받을 수 있는 혜택
 
+<div class="note" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b style="width:100%">초대코드·링크 바로 받기</b><a href="../../muse-codes/" style="background:#111;color:#FFD84D;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px">뮤즈 10억 토큰 코드 나눔판 →</a><a href="../../pickle-codes/" style="background:#111;color:#FFD84D;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px">피클 초대링크 나눔판 →</a></div>
+
 | | 혜택 | 받는 법 |
 |---|---|---|
 | **뮤즈** | 초대코드를 넣으면 나와 코드 주인이 **각각 토큰 10억 개** | 가입 후 48시간 안에 설정 → 초대 코드 사용. 코드는 [뮤즈 초대코드 나눔판](../../muse-codes/)에서 |
-| **피클** | 초대링크로 대기 없이 가입 | [피클 초대링크 나눔판](../../pickle-codes/)에서 링크 열기 |
+| **피클** | 초대링크로 가입하면 바로 피클 친구. 친구 3명이 되면 **하루 한도 초기화 티켓 3장**(장당 약 5,900원, 계정당 한 번) | [피클 초대링크 나눔판](../../pickle-codes/)에서 링크 열기 |
 | **듀엣** | 정식 출시 후 대상 계정에 **매주 $500 크레딧**(1월 8일까지, 앱 안내 기준) | 따로 신청 없음. Claude 유료 플랜으로 듀엣을 열면 대상인지 안내가 떠요. 남은 크레딧은 다음 주로 넘어가지 않아요 |
 | **닷츠** | ChatGPT Plus에 추가 비용 없이 포함 | Plus 구독 중이면 ChatGPT 앱의 닷츠 탭에서 시작 |
 
