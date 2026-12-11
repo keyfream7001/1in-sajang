@@ -86,7 +86,7 @@ def page(title, desc, body, url, og_type="website"):
 def parse(p):
     raw = p.read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
-    meta = dict(re.findall(r"^(\w+):\s*(.*)$", m.group(1), re.M))
+    meta = {k: (v[1:-1] if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'" else v) for k, v in re.findall(r"^(\w+):\s*(.*)$", m.group(1), re.M)}
     return meta, m.group(2).strip()
 
 def to_html(md):
