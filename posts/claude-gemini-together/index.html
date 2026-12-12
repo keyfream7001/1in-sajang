@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 안에서 제미나이 같이 쓰기 — 설치 3단계 + 역할 분담 프롬프트 | 1인사장</title>
+<meta name="description" content="클로드 코드에서 구글 안티그래비티(제미나이)를 불러 글은 클로드, 이미지·검수는 제미나이에게 나눠 맡기는 법. 설치 순서와 그대로 붙여넣는 역할 분담 문장 포함. 2026년 12월 12일 기준.">
+<link rel="canonical" href="https://keyfream7001.github.io/1in-sajang/posts/claude-gemini-together/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="클로드 안에서 제미나이 같이 쓰기 — 설치 3단계 + 역할 분담 프롬프트 | 1인사장">
+<meta property="og:description" content="클로드 코드에서 구글 안티그래비티(제미나이)를 불러 글은 클로드, 이미지·검수는 제미나이에게 나눠 맡기는 법. 설치 순서와 그대로 붙여넣는 역할 분담 문장 포함. 2026년 12월 12일 기준.">
+<meta property="og:url" content="https://keyfream7001.github.io/1in-sajang/posts/claude-gemini-together/">
+<meta property="og:image" content="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://keyfream7001.github.io/1in-sajang/assets/site.css?v=4">
+<!-- AdSense 승인 후 여기에 스크립트 추가 -->
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="https://keyfream7001.github.io/1in-sajang/"><img src="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg" alt=""><span>1인사장<small>1인 사업·부업 노트</small></span></a>
+<a class="follow" href="https://www.instagram.com/1in.sajang/">인스타 팔로우</a>
+</div></header>
+<main>
+<article><h1>클로드 안에서 제미나이 같이 쓰기 — 설치 3단계 + 역할 분담 프롬프트</h1><div class="meta"><time datetime="2026-12-12">2026-12-12</time> · 인스타 「제미나이, 아직 따로 여세요?」 자료</div><p>클로드를 쓰다가 이미지가 필요하면 제미나이 창을 따로 열고, 결과를 복사해서 다시 붙여넣곤 하죠. 클로드 코드에 <strong>안티그래비티 플러그인</strong>을 붙이면 클로드 안에서 제미나이를 불러 일을 나눠 맡길 수 있어요. 글은 클로드가 쓰고, 이미지와 두 번째 검토는 제미나이가 맡는 식이에요. (2026년 12월 12일 기준)</p>
+<blockquote>
+<p>먼저 알아둘 것: 이 플러그인은 구글이나 앤트로픽이 만든 공식 기능이 아니라 개인 개발자가 공개한 도구예요(<a href="https://github.com/simplybychris/antigravity-plugin-cc">simplybychris/antigravity-plugin-cc</a>). 설치 전에 저장소를 한번 훑어보고, 회사 기밀이나 고객 정보는 넣지 마세요.</p>
+</blockquote>
+<h2>준비물</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>필요한 것</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="필요한 것"><span>클로드 코드</span></td>
+<td data-label="설명"><span>클로드 데스크톱 앱의 코드 탭, 또는 터미널의 Claude Code</span></td>
+</tr>
+<tr>
+<td data-label="필요한 것"><span>구글 계정</span></td>
+<td data-label="설명"><span>안티그래비티 로그인용</span></td>
+</tr>
+<tr>
+<td data-label="필요한 것"><span>안티그래비티 CLI(agy)</span></td>
+<td data-label="설명"><span>2단계에서 <code>/agy:setup</code>을 실행하면 없을 때 설치를 도와줘요</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>설치 3단계</h2>
+<h3>1. 구글 안티그래비티 설치 · 구글로 로그인</h3>
+<p><a href="https://antigravity.google/">antigravity.google</a>에서 다운로드해 설치하고 구글 계정으로 로그인해요. 플러그인은 안티그래비티의 명령줄 도구(agy)를 불러 쓰기 때문에, agy가 한 번 로그인돼 있어야 해요.</p>
+<h3>2. 클로드 코드에 플러그인 추가</h3>
+<p>클로드 코드 채팅창에 아래 세 줄을 순서대로 입력해요.</p>
+<p><code>/plugin marketplace add simplybychris/antigravity-plugin-cc
+/plugin install agy@antigravity-cc
+/reload-plugins</code></p>
+<p>데스크톱 앱에서는 플러그인 메뉴에서 마켓플레이스(저장소)를 추가하는 방식으로도 할 수 있어요. 앱 버전에 따라 메뉴 이름은 조금 다를 수 있어요.</p>
+<h3>3. "세팅 확인해 줘" 한마디</h3>
+<p>마지막으로 연결이 됐는지 확인해요. 플러그인 명령으로는 <code>/agy:setup</code>이고, 그냥 말로 물어봐도 돼요.</p>
+<blockquote>
+<p>agy 설치랑 로그인이 제대로 됐는지 세팅 확인해 줘. 안 된 게 있으면 뭘 하면 되는지 순서대로 알려 줘.</p>
+</blockquote>
+<h2>쓸 수 있는 명령</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="명령"><span><code>/agy:ask</code></span></td>
+<td data-label="하는 일"><span>제미나이에게 짧게 물어보기</span></td>
+</tr>
+<tr>
+<td data-label="명령"><span><code>/agy:delegate</code></span></td>
+<td data-label="하는 일"><span>일을 통째로 제미나이에게 맡기기</span></td>
+</tr>
+<tr>
+<td data-label="명령"><span><code>/agy:research</code></span></td>
+<td data-label="하는 일"><span>웹 조사</span></td>
+</tr>
+<tr>
+<td data-label="명령"><span><code>/agy:review</code></span></td>
+<td data-label="하는 일"><span>지금 바꾼 코드에 두 번째 의견 받기</span></td>
+</tr>
+<tr>
+<td data-label="명령"><span><code>/agy:image</code></span></td>
+<td data-label="하는 일"><span>이미지 만들기</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>역할 분담 프롬프트 5가지</h2>
+<p>「 」 안만 내 상황에 맞게 바꾸고 [복사] 버튼으로 붙여넣으세요.</p>
+<h3>① 카드뉴스 한 장: 글은 클로드, 배경은 제미나이</h3>
+<blockquote>
+<p>「카드 결제일 전에 꼭 볼 3가지」로 인스타 카드뉴스 한 장 만들어 줘. 제목·본문 문장은 네가 직접 쓰고, 배경 이미지는 /agy:image로 제미나이에게 맡겨 줘. 이미지는 글자 없이, 위쪽 1/3을 비워서 제목이 올라갈 자리를 남겨 줘.</p>
+</blockquote>
+<h3>② 블로그 글 + 대표 이미지 한 번에</h3>
+<blockquote>
+<p>「1인 사장 세금 신고 일정」으로 블로그 글 초안을 써 줘. 다 쓰면 글 내용을 요약해서 제미나이에게 대표 이미지 3안을 만들게 해 줘. 마지막에 글과 이미지 파일 이름을 표로 정리해 줘.</p>
+</blockquote>
+<h3>③ 검수는 다른 눈으로</h3>
+<blockquote>
+<p>방금 쓴 글을 제미나이에게 넘겨서 검수시켜 줘. 맞춤법, 사실과 다를 수 있는 문장, 숫자·날짜 오류만 찾게 하고, 고칠지는 내가 정할 수 있게 원문과 수정안을 나란히 보여 줘.</p>
+</blockquote>
+<h3>④ 조사는 제미나이, 정리는 클로드</h3>
+<blockquote>
+<p>「요즘 동네 카페 사장님들이 많이 쓰는 예약 도구」를 /agy:research로 조사시켜 줘. 결과가 오면 출처 링크를 남긴 채로, 내가 고를 수 있게 장단점 비교표로 정리해 줘.</p>
+</blockquote>
+<h3>⑤ 무거운 일만 나눠 맡기기</h3>
+<blockquote>
+<p>이번 작업에서 시간이 오래 걸리는 단순 작업(자료 모으기, 긴 글 요약, 이미지 시안)은 제미나이에게 넘기고, 최종 판단과 문장 다듬기는 네가 해 줘. 누가 어떤 일을 했는지 마지막에 한 줄씩 적어 줘.</p>
+</blockquote>
+<h2>자주 막히는 곳</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="증상"><span><code>/agy:</code> 명령이 안 보여요</span></td>
+<td data-label="해결"><span><code>/reload-plugins</code>를 다시 입력하거나 앱을 껐다 켜요</span></td>
+</tr>
+<tr>
+<td data-label="증상"><span>로그인 오류가 나요</span></td>
+<td data-label="해결"><span>안티그래비티 앱을 열어 구글 로그인을 한 번 마친 뒤 다시 <code>/agy:setup</code></span></td>
+</tr>
+<tr>
+<td data-label="증상"><span>이미지가 원하는 대로 안 나와요</span></td>
+<td data-label="해결"><span>"글자 없이", "비율 4:5", "위쪽 여백"처럼 조건을 구체적으로 적어요</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>요금과 한도</h2>
+<p>플러그인 자체는 무료로 공개돼 있지만, 클로드와 제미나이(안티그래비티) 사용량은 각 서비스의 요금제와 한도를 따라요. 플러그인 안내에는 요금 정보가 없으니 각 서비스에서 확인하세요.</p>
+<h2>출처</h2>
+<ul>
+<li>플러그인 저장소: <a href="https://github.com/simplybychris/antigravity-plugin-cc">github.com/simplybychris/antigravity-plugin-cc</a></li>
+<li>설치 안내 글: <a href="https://dev.to/simplybychris/how-to-use-google-antigravity-cli-inside-claude-code-without-leaving-your-editor-30np">dev.to — How to use Google Antigravity CLI inside Claude Code</a></li>
+<li>구글 안티그래비티: <a href="https://antigravity.google/">antigravity.google</a></li>
+</ul></article><div class="cta"><img src="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg" alt="">
+<div><b>매일 저녁 8시</b>, 1인 사업 돈·일 이야기를 카드뉴스로 올려요.<br>게시물에 <b>아무 댓글</b>이나 남기면 이런 정리본을 DM으로 보내드려요.<br>
+<a href="https://www.instagram.com/1in.sajang/">@1in.sajang 팔로우하기</a></div></div>
+</main>
+<footer>© 2026 1인사장 · <a href="https://www.instagram.com/1in.sajang/">@1in.sajang</a> · <a href="https://keyfream7001.github.io/1in-sajang/privacy/">개인정보처리방침</a> · 이 사이트의 자료는 일반 정보이며 세무·법률 자문이 아닙니다.</footer>
+<script src="https://keyfream7001.github.io/1in-sajang/assets/copy.js?v=2"></script>
+</body>
+</html>
