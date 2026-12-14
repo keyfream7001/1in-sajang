@@ -74,7 +74,7 @@ def to_html(md):
     return out
 
 CTA = f"""<div class="cta"><img src="{SITE}/{AVATAR}" alt="">
-<div><b>매일 저녁 8시</b>, 1인 사업 돈·일 이야기를 카드뉴스로 올려요.<br>게시물에 <b>아무 댓글</b>이나 남기면 이런 정리본을 DM으로 보내드려요.<br>
+<div><b>AI로 일 줄이는 법</b>을 릴스·카드뉴스로 올려요. 직접 해 본 것만요.<br>게시물에 <b>아무 댓글</b>이나 남기면 이런 정리본을 DM으로 보내드려요.<br>
 <a href="{INSTA}">@1in.sajang 팔로우하기</a></div></div>"""
 
 def main():
