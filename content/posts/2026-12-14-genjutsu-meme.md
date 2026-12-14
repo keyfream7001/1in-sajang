@@ -18,7 +18,7 @@ insta: "네이버에 제 이름 치면 가수로 나와요"
 |---|---|
 | 모션 영상 | 따라 할 춤·동작 영상. 아래에서 제 영상을 받아 쓰면 돼요 |
 | 내 사진 | 얼굴 정면·측면·뒷머리·전신 사진 10~12장 ([캐릭터 시트 만드는 법](https://keyfream7001.github.io/1in-sajang/posts/character-sheet/)) |
-| 프롬프트 | 기본 프롬프트 + 제가 추가한 문단 3개 |
+| 프롬프트 | 아래 4번 복사해서 [ ]만 바꾸기 |
 
 ## 1. 모션 영상 받기
 
@@ -28,7 +28,7 @@ insta: "네이버에 제 이름 치면 가수로 나와요"
 
 - 남의 릴스를 내려받아 쓰는 것보다 이 파일이 편하고 안전해요. 남의 영상은 그 사람 저작물이라 함부로 받아 쓰면 문제가 될 수 있어요.
 - 글자가 없는 깨끗한 영상이라 자막 지우는 과정도 필요 없어요.
-- 배경을 그대로 두면 제 부엌이 나와요. 배경을 바꾸고 싶으면 3번의 배경 문단을 보세요.
+- 배경을 그대로 두면 제 부엌이 나와요. 배경을 바꾸고 싶으면 4번 아래 배경 문단을 보세요.
 
 ## 2. 힉스필드에서 세팅하기
 
@@ -36,7 +36,7 @@ insta: "네이버에 제 이름 치면 가수로 나와요"
 2. **Higgsfield Genjutsu** → **모션 트랜스퍼** 선택
 3. **모션 레퍼런스**에 받은 영상 넣기
 4. **캐릭터 및 오브젝트**에 내 사진 넣기
-5. **프롬프트** 켜고 3번 프롬프트 붙여넣기
+5. **프롬프트** 켜고 4번 프롬프트 붙여넣기
 6. 품질 **720p** → **생성하기**
 
 <img src="https://keyfream7001.github.io/1in-sajang/media/2026-12-14-genjutsu-meme/panel.jpg" alt="힉스필드 Genjutsu 모션 트랜스퍼 세팅 화면" style="width:100%;max-width:320px;border-radius:12px">
@@ -57,51 +57,66 @@ insta: "네이버에 제 이름 치면 가수로 나와요"
 
 ## 4. 프롬프트
 
-기본 프롬프트는 투빈맘님 가이드에 있는 걸 썼어요. 거기서 복사하세요: [투빈맘님 힉스필드 밈 가이드](https://2binmom.github.io/higgsfield-meme-guide/)
+제가 쓰는 프롬프트예요. 통째로 복사해서 붙여넣고 **[ ] 안만 내 것으로** 바꾸세요. 모션 영상과 내 사진이 같이 들어가기 때문에 길게 쓸 필요는 없어요. 지킬 것만 분명하게 적었어요.
+
+```
+Motion transfer: put me into the motion video. Vertical 9:16, photorealistic.
+
+[INPUTS]
+- Motion video: use it ONLY for body movement, gestures, timing, camera, framing and the room.
+- My photos: use them ONLY for who I am (face, hair, glasses, body shape, clothes).
+- Never mix the two people. The person in the motion video must disappear completely.
+
+[WHO]
+- The performer is the person in my photos in every frame, including close-ups, turns and fast moves.
+- Keep my real face: face shape, eyes, eyebrows, nose, lips, jaw, skin tone and age. No beautifying, no slimming, no aging.
+- Big expressions (open mouth, shouting, laughing) must still look like me. If they would change my face, make the expression smaller, not my face different.
+- Hair: [describe your current hair, e.g. black two-block cut, short sides, longer top combed back]. Use only these current hair photos: [front file name], [right side file name], [left side file name], [back file name]. Ignore the hair in any older photo.
+- Glasses: [describe your glasses, e.g. thin gold round frames]. Keep them on and unchanged in every frame. (Delete this line if you do not wear glasses.)
+
+[MOTION]
+- Copy every movement of the motion video in order and on time: arms, hands, fingers, head, shoulders, steps, lean and turns.
+- Same speed and same length. No new moves, no cuts, no slow motion, no pauses.
+- Mouth and face move at the same moments as the original performer.
+
+[CLOTHES]
+- Pick one outfit from my photos and keep it the same for the whole video. Plain fabric, no logos or letters.
+
+[ROOM]
+- Keep the motion video's room exactly as it is: walls, furniture, light and camera framing. Only the person changes.
+- Fill in any area the original performer covered so nothing of them is left.
+
+[OUTPUT]
+- Vertical 9:16 full frame (1080x1920 if possible). No black bars, no borders.
+- No text anywhere: no captions, subtitles, letters, numbers, logos or watermarks.
+- Natural hands with five fingers, stable face, no flicker, no melting, no warping background.
+
+[MOST IMPORTANT, IN ORDER]
+1. It looks like me in every frame.
+2. Current hair and glasses stay the same.
+3. The motion and timing match the motion video.
+4. The room stays the same and there is no text.
+```
+
+[ ] 바꾸는 곳은 3군데예요.
+
+| 바꿀 곳 | 어떻게 |
+|---|---|
+| Hair 설명 | 지금 머리를 영어로 짧게. 모르겠으면 "short black hair" 정도도 괜찮아요 |
+| 머리 사진 파일 이름 | 올린 사진 이름 그대로 (예: IMG_1312.JPG) |
+| Glasses | 안경 모양. 안경 안 쓰면 그 줄을 지우세요 |
 
 <img src="https://keyfream7001.github.io/1in-sajang/media/2026-12-14-genjutsu-meme/result_info.jpg" alt="생성 정보 화면" style="width:100%;max-width:260px;border-radius:12px">
 
-제가 바꾼 건 3군데예요. 아래 문단을 복사해서 넣고 [ ] 안만 내 것으로 바꾸세요.
+### 배경을 내 공간으로 바꾸고 싶으면
 
-### 추가 1. 지금 머리 고정 (1번 문단 바로 아래에)
-
-```
-1-1. Hairstyle — Use the CURRENT Haircut Only
-
-The hairstyle must follow ONLY these four current hair reference photos:
-- [파일이름1] — front view
-- [파일이름2] — right side profile
-- [파일이름3] — left side profile
-- [파일이름4] — back view
-
-Current hairstyle: [내 머리 설명, 예: black two-block undercut, short sides, longer top combed back].
-Keep this exact haircut, length, volume, and direction in every frame, including head turns, the back of the head, and fast movements.
-Do not use any older or longer hairstyle. If any other photo shows a different hairstyle, ignore its hair completely and use it only for body proportions and clothing.
-```
-
-사진 파일 이름을 프롬프트에 적고, 그 이름 그대로 올려야 해요.
-
-### 추가 2. 안경 (안경 쓰는 분만)
+[ROOM] 부분을 이걸로 바꾸고, 사진 넣을 때 빈 배경 사진 1장을 같이 넣으세요.
 
 ```
-1-2. Glasses
-
-The person wears [안경 설명, 예: thin gold round wire-frame glasses]. Keep the same glasses on the face in every frame, with consistent shape, color, and position. Do not remove, replace, or distort them.
+[ROOM]
+- Replace the room with the empty background photo I attached. Match its light and perspective, and place me naturally with real shadows.
+- Keep the camera framing and camera movement of the motion video.
 ```
-
-### 추가 3. 배경 (6번 문단 바꾸기)
-
-모션 영상 배경을 그대로 쓰려면 6번 문단을 이걸로 바꾸세요.
-
-```
-6. Keep the Original Background
-
-Keep the original video's background and environment exactly as it is: the same room, layout, objects, colors, lighting, and camera framing.
-Replace only the performer. Do not change, restyle, or regenerate the background.
-Do not use the backgrounds from the person photos.
-```
-
-내 배경으로 바꾸고 싶으면 투빈맘님 가이드의 원래 6번(배경 바꾸기)을 그대로 쓰고 배경 사진을 같이 넣으세요.
 
 ## 5. 만든 뒤 편집
 
@@ -114,7 +129,7 @@ Do not use the backgrounds from the person photos.
 | 증상 | 해결 |
 |---|---|
 | 얼굴이 내가 아님 | 얼굴 정면 사진을 더 넣고, 화질 낮은 사진은 빼요 |
-| 옛날 머리로 나옴 | 지금 머리 4방향 사진 + 추가 1 문단 |
-| 안경이 사라짐 | 추가 2 문단 |
-| 배경이 바뀜 | 추가 3 문단 |
-| 글자가 생김 | 기본 프롬프트의 글자 지우기 문단이 들어갔는지 확인 |
+| 옛날 머리로 나옴 | 지금 머리 4방향 사진 + Hair 줄에 파일 이름 |
+| 안경이 사라짐 | Glasses 줄 확인 |
+| 배경이 바뀜 | [ROOM] 부분 확인 |
+| 글자가 생김 | [OUTPUT]의 No text 줄 확인 |
