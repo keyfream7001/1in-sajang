@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐릭터 시트 만들기 도구 · 1인사장</title><meta name="description" content="내 사진을 골라 AI용 캐릭터 시트(얼굴·각도·표정·손·전신) 한 장으로 붙여 주는 무료 도구. 사진은 내 폰 밖으로 나가지 않아요.">
+<meta property="og:title" content="캐릭터 시트 만들기 도구 · 1인사장"><meta property="og:description" content="내 사진을 골라 AI용 캐릭터 시트(얼굴·각도·표정·손·전신) 한 장으로 붙여 주는 무료 도구. 사진은 내 폰 밖으로 나가지 않아요."><meta property="og:url" content="https://keyfream7001.github.io/1in-sajang/sheet-maker/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://keyfream7001.github.io/1in-sajang/assets/site.css?v=4"><style>
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:22px 0;box-shadow:var(--shadow)}
+.tool label{display:block;font-weight:800;margin:14px 0 8px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types button,.pick,.dl{font:inherit;font-weight:700;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 14px;cursor:pointer}
+.types button.on{background:var(--ink);color:#fff}
+.pick,.dl{display:inline-block;background:var(--ink);color:#fff;padding:13px 20px;font-size:17px}
+.dl[disabled]{opacity:.35}
+#cv{width:100%;height:auto;background:#eee;border-radius:12px;margin-top:14px}
+.hint{font-size:15px;color:var(--ink2);line-height:1.7}
+input[type=range]{width:100%}
+</style></head>
+<body>
+<header><div class="bar"><a class="brand" href="https://keyfream7001.github.io/1in-sajang/"><img src="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg" alt=""><span>1인사장<small>혼자 일하는 사장님 자료실</small></span></a><a class="follow" href="https://www.instagram.com/1in.sajang/">인스타 팔로우</a></div></header>
+<main>
+<h1>캐릭터 시트 <span style="color:var(--gold-ink)">만들기 도구</span></h1>
+<p class="lead">사진을 고르면 AI에 넣기 좋은 캐릭터 시트 한 장으로 붙여 줘요. <b>사진은 서버로 올라가지 않고 내 폰·PC 안에서만</b> 만들어져요.</p>
+<div class="tool">
+<label>1. 시트 종류</label>
+<div class="types" id="types"></div>
+<p class="hint" id="thint"></p>
+<label>2. 사진 고르기 (고른 순서대로 붙어요)</label>
+<input type="file" id="fi" accept="image/*" multiple hidden>
+<button class="pick" onclick="fi.click()">사진 고르기</button> <span class="hint" id="cnt"></span>
+<label>3. 얼굴 위치 맞추기 (얼굴이 잘리면 움직이세요)</label>
+<input type="range" id="oy" min="0" max="100" value="35">
+<label>확대</label>
+<input type="range" id="zm" min="100" max="200" value="100">
+<canvas id="cv" width="10" height="10"></canvas>
+<p style="margin-top:14px"><button class="dl" id="dl" disabled>시트 저장하기</button></p>
+<p class="hint">· 글자 라벨은 일부러 넣지 않아요. 라벨이 있으면 AI 결과에 글자가 따라 나올 때가 있어요.<br>· 아이폰 사진(HEIC)이 안 열리면 사진 앱에서 "최적의 호환성"으로 바꾸거나 스크린샷으로 골라 주세요.</p>
+</div>
+<p class="hint">찍는 법과 쓰는 법은 <a href="https://keyfream7001.github.io/1in-sajang/posts/character-sheet/">캐릭터 시트 만드는 법</a>에 있어요.</p>
+</main>
+<script>
+const T={face:{n:'얼굴 고정 1장',c:1,r:1,a:1,h:'정면 얼굴+어깨 1장. 가장 먼저 넣는 기준 사진이에요.'},
+angles:{n:'각도 6장',c:3,r:2,a:1,h:'정면, 45도 좌·우, 측면 좌·우, 살짝 위에서.'},
+exp:{n:'표정 12장',c:4,r:3,a:1,h:'미소, 크게 웃음, 말하는 중, 놀람, 진지, 찡그림 등.'},
+hands:{n:'손 9장',c:3,r:3,a:1,h:'엄지척, 가리키기, 손바닥, 폰 든 손 등.'},
+turn:{n:'전신 4방향',c:4,r:1,a:0.6,h:'정면, 45도, 측면, 반대 45도. 머리부터 발끝까지.'}};
+let cur='angles',imgs=[];const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const TY=document.getElementById('types');
+for(const k in T){const b=document.createElement('button');b.textContent=T[k].n;b.onclick=()=>{cur=k;sync()};b.dataset.k=k;TY.appendChild(b)}
+function sync(){[...TY.children].forEach(b=>b.classList.toggle('on',b.dataset.k===cur));document.getElementById('thint').textContent=T[cur].h;draw()}
+document.getElementById('fi').onchange=async e=>{imgs=[];for(const f of e.target.files){const u=URL.createObjectURL(f);const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=u});if(im.naturalWidth)imgs.push(im)}
+document.getElementById('cnt').textContent=imgs.length+'장 골랐어요';draw()};
+['oy','zm'].forEach(i=>document.getElementById(i).oninput=draw);
+function draw(){const t=T[cur],need=t.c*t.r,CW=t.c==1?2048:Math.round(2600/t.c),CH=Math.round(CW/t.a),G=16;
+cv.width=t.c*CW+(t.c+1)*G;cv.height=t.r*CH+(t.r+1)*G;ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+const oy=+document.getElementById('oy').value/100,z=+document.getElementById('zm').value/100;
+for(let i=0;i<need;i++){const x=G+(i%t.c)*(CW+G),y=G+Math.floor(i/t.c)*(CH+G);const im=imgs[i];
+if(!im){ctx.fillStyle='#EEF0F3';ctx.fillRect(x,y,CW,CH);ctx.fillStyle='#9AA1AB';ctx.font='bold '+Math.round(CW/10)+'px sans-serif';ctx.textAlign='center';ctx.fillText(i+1,x+CW/2,y+CH/2+CW/30);continue}
+const s=Math.max(CW/im.naturalWidth,CH/im.naturalHeight)*z,w=CW/s,h=CH/s;const sx=(im.naturalWidth-w)/2,sy=(im.naturalHeight-h)*oy;
+ctx.drawImage(im,sx,sy,w,h,x,y,CW,CH)}
+const d=document.getElementById('dl');d.disabled=imgs.length<need;d.textContent=imgs.length<need?`사진 ${need}장이 필요해요 (지금 ${imgs.length}장)`:'시트 저장하기'}
+document.getElementById('dl').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='character_sheet_'+cur+'.jpg';a.click()},'image/jpeg',0.92);
+sync();
+</script>
+</body></html>
