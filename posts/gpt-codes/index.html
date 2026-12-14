@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챗GPT 프롬프트 코드 모음 — 앞에 붙이기만 하는 짧은 지시어 33개 | 1인사장</title>
+<meta name="description" content="릴스에서 보여 드린 /autoprompt · /improvehooks · /reverse · /compress · THREAD를 포함해, 챗GPT 앞에 붙여 쓰는 짧은 지시어를 쓰임새별로 정리했어요. 그대로 복사해서 쓰는 문장도 같이 넣었어요.">
+<link rel="canonical" href="https://keyfream7001.github.io/1in-sajang/posts/gpt-codes/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="챗GPT 프롬프트 코드 모음 — 앞에 붙이기만 하는 짧은 지시어 33개 | 1인사장">
+<meta property="og:description" content="릴스에서 보여 드린 /autoprompt · /improvehooks · /reverse · /compress · THREAD를 포함해, 챗GPT 앞에 붙여 쓰는 짧은 지시어를 쓰임새별로 정리했어요. 그대로 복사해서 쓰는 문장도 같이 넣었어요.">
+<meta property="og:url" content="https://keyfream7001.github.io/1in-sajang/posts/gpt-codes/">
+<meta property="og:image" content="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://keyfream7001.github.io/1in-sajang/assets/site.css?v=4">
+<!-- AdSense 승인 후 여기에 스크립트 추가 -->
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="https://keyfream7001.github.io/1in-sajang/"><img src="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg" alt=""><span>1인사장<small>1인 사업·부업 노트</small></span></a>
+<a class="follow" href="https://www.instagram.com/1in.sajang/">인스타 팔로우</a>
+</div></header>
+<main>
+<article><h1>챗GPT 프롬프트 코드 모음 — 앞에 붙이기만 하는 짧은 지시어 33개</h1><div class="meta"><time datetime="2026-12-14">2026-12-14</time> · 인스타 「챗GPT 프롬프트 코드 5개」 자료</div><p>릴스에서 보신 코드 모음이에요. 무료 챗GPT로 직접 쳐 보고 정리했어요.</p>
+<blockquote>
+<p><strong>먼저 알아둘 것</strong>
+이 코드들은 챗GPT에 정해진 명령어가 아니에요. 챗GPT가 단어 뜻을 보고 알아서 따르는 <strong>짧은 지시어</strong>예요.
+그래서 코드만 쓰면 무시될 때가 있어요. 제가 해 보니 <code>/autoprompt</code>만 썼을 땐 그냥 아이디어를 줬고, <strong>코드 + 한 줄 설명</strong>을 같이 쓰니까 제대로 됐어요.
+아래 "복사용 문장"처럼 쓰는 걸 추천해요.</p>
+</blockquote>
+<h2>릴스에 나온 5개 (복사해서 쓰세요)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th>하는 일</th>
+<th>복사용 문장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="코드"><span><code>/autoprompt</code></span></td>
+<td data-label="하는 일"><span>대충 쓴 요청을 제대로 된 프롬프트로 바꿔 줌</span></td>
+<td data-label="복사용 문장"><span><code>/autoprompt 대충 쓴 요청을 좋은 프롬프트로 바꿔 줘: (내 요청)</code></span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/improvehooks</code></span></td>
+<td data-label="하는 일"><span>첫 문장을 눌러 보고 싶게 다듬어 줌</span></td>
+<td data-label="복사용 문장"><span><code>/improvehooks 릴스 첫 문장을 더 끌리게 다듬어 줘: (내 문장)</code></span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/reverse</code></span></td>
+<td data-label="하는 일"><span>망하는 경우부터 그려 보고 거꾸로 방법을 찾음</span></td>
+<td data-label="복사용 문장"><span><code>/reverse 망하는 경우부터 그리고 거꾸로 방법 찾아 줘: (내 계획)</code></span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/compress</code></span></td>
+<td data-label="하는 일"><span>핵심만 남기고 분량을 줄임</span></td>
+<td data-label="복사용 문장"><span><code>/compress 방금 답변을 핵심만 남기고 5줄로 줄여 줘</code></span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>THREAD</code></span></td>
+<td data-label="하는 일"><span>SNS 스레드 형식으로 바꿈</span></td>
+<td data-label="복사용 문장"><span><code>THREAD 방금 내용을 SNS 스레드 형식으로 바꿔 줘</code></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>영상에서는 한 주제("빵집 릴스")로 5개를 이어서 썼어요. ① 프롬프트 만들기 → ② 첫 문장 다듬기 → ③ 망하는 경우로 계획 점검 → ④ 줄이기 → ⑤ 스레드로 바꾸기 순서예요.</p>
+<h2>글·SNS 만들 때</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th>이럴 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="코드"><span><code>/improvehooks</code></span></td>
+<td data-label="이럴 때"><span>릴스·글 첫 문장이 밋밋할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>SCRIPT</code></span></td>
+<td data-label="이럴 때"><span>영상 대본·대화 형식이 필요할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>THREAD</code></span></td>
+<td data-label="이럴 때"><span>같은 내용을 스레드로 올릴 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/storymode</code></span></td>
+<td data-label="이럴 때"><span>정보 글을 이야기처럼 풀고 싶을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/tonechange</code></span></td>
+<td data-label="이럴 때"><span>말투를 바꾸고 싶을 때 (친근하게, 정중하게 등)</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/human</code></span></td>
+<td data-label="이럴 때"><span>AI가 쓴 티 나는 글을 사람 말투로</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>글 다듬기·바꾸기</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th>이럴 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="코드"><span><code>/autoprompt</code></span></td>
+<td data-label="이럴 때"><span>뭘 어떻게 물어볼지 모를 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/compress</code></span></td>
+<td data-label="이럴 때"><span>너무 길 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/clarify</code></span></td>
+<td data-label="이럴 때"><span>말이 애매해서 오해가 생길 것 같을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/systemrewrite</code></span></td>
+<td data-label="이럴 때"><span>정리 안 된 글을 구조 있게 다시 쓸 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/convert</code></span></td>
+<td data-label="이럴 때"><span>표 → 목록, 글 → 표처럼 형식을 바꿀 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/translate</code></span></td>
+<td data-label="이럴 때"><span>다른 언어로 바꿀 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/examples</code></span></td>
+<td data-label="이럴 때"><span>예시가 있어야 이해될 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>CRITIQUE</code></span></td>
+<td data-label="이럴 때"><span>내 글을 비판적으로 검토받고 싶을 때</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>생각 정리·기획</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th>이럴 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="코드"><span><code>/reverse</code></span></td>
+<td data-label="이럴 때"><span>계획이 괜찮은지 망하는 쪽부터 점검할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/breakdown</code></span></td>
+<td data-label="이럴 때"><span>주제가 너무 커서 쪼개야 할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/stepbystep</code></span></td>
+<td data-label="이럴 때"><span>순서대로 하나씩 하고 싶을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/usecases</code></span></td>
+<td data-label="이럴 때"><span>이걸 실제로 어디에 쓸지 알고 싶을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/insights</code></span></td>
+<td data-label="이럴 때"><span>자료에서 눈에 띄는 점만 뽑을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/reframe</code></span></td>
+<td data-label="이럴 때"><span>같은 아이디어를 다른 시각으로 볼 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/expandideas</code></span></td>
+<td data-label="이럴 때"><span>떠오른 생각을 더 키울 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>ALT3</code></span></td>
+<td data-label="이럴 때"><span>완전히 다른 방법 세 가지가 필요할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>ELI10</code></span></td>
+<td data-label="이럴 때"><span>어려운 내용을 열 살도 알게 풀 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>VISUALIZE</code></span></td>
+<td data-label="이럴 때"><span>표나 차트로 정리할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/coach</code></span></td>
+<td data-label="이럴 때"><span>코치처럼 조언받고 싶을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/godmode</code></span></td>
+<td data-label="이럴 때"><span>돌려 말하지 말고 단호하게 답받고 싶을 때</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>미리 내다보기·연습</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th>이럴 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="코드"><span><code>/simulate</code></span></td>
+<td data-label="이럴 때"><span>손님 응대, 협상 같은 대화를 미리 연습할 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/predict</code></span></td>
+<td data-label="이럴 때"><span>앞으로 어떻게 될지 가능성을 보고 싶을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>/futurehistory</code></span></td>
+<td data-label="이럴 때"><span>목표를 이미 이룬 것처럼 그려 볼 때</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>코딩</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>코드</th>
+<th>이럴 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="코드"><span><code>DEBUG</code></span></td>
+<td data-label="이럴 때"><span>코드에서 오류 가능성을 찾을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>EXPLAINCODE</code></span></td>
+<td data-label="이럴 때"><span>코드가 뭘 하는지 쉬운 말로 알고 싶을 때</span></td>
+</tr>
+<tr>
+<td data-label="코드"><span><code>OPTIMIZE</code></span></td>
+<td data-label="이럴 때"><span>더 빠르고 깔끔하게 바꾸고 싶을 때</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2>잘 쓰는 법 3가지</h2>
+<ol>
+<li><strong>코드 + 한 줄 설명</strong>: <code>/compress 핵심만 5줄로</code>처럼 원하는 걸 같이 적어요.</li>
+<li><strong>이어서 쓰기</strong>: 한 대화 안에서 코드를 바꿔 가며 쓰면 앞 답변을 이어서 다듬어요. (영상처럼 ① → ⑤)</li>
+<li><strong>결과는 꼭 확인</strong>: 숫자·사실은 챗GPT가 틀릴 수 있어요. 올리기 전에 한 번 확인하세요.</li>
+</ol>
+<blockquote>
+<p>2026년 12월 14일 무료 챗GPT 기준으로 확인했어요. 답은 매번 조금씩 달라요.</p>
+</blockquote></article><div class="cta"><img src="https://keyfream7001.github.io/1in-sajang/assets/avatar.jpg" alt="">
+<div><b>AI로 일 줄이는 법</b>을 릴스·카드뉴스로 올려요. 직접 해 본 것만요.<br>게시물에 <b>아무 댓글</b>이나 남기면 이런 정리본을 DM으로 보내드려요.<br>
+<a href="https://www.instagram.com/1in.sajang/">@1in.sajang 팔로우하기</a></div></div>
+</main>
+<footer>© 2026 1인사장 · <a href="https://www.instagram.com/1in.sajang/">@1in.sajang</a> · <a href="https://keyfream7001.github.io/1in-sajang/privacy/">개인정보처리방침</a> · 이 사이트의 자료는 일반 정보이며 세무·법률 자문이 아닙니다.</footer>
+<script src="https://keyfream7001.github.io/1in-sajang/assets/copy.js?v=2"></script>
+</body>
+</html>
