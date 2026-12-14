@@ -8,6 +8,8 @@ insta: "제발 릴스 링크 그냥 주지 마세요"
 
 릴스에서 보신 방법이에요. 제가 맥에 직접 깔아 본 그대로 적었어요. 설치는 3분 걸렸어요.
 
+<div style="display:flex;gap:12px;margin:24px 0"><a href="#mac" style="flex:1;text-align:center;padding:16px 10px;border-radius:14px;background:#111;color:#fff;font-weight:800;font-size:18px;text-decoration:none">맥 설치 보기</a><a href="#windows" style="flex:1;text-align:center;padding:16px 10px;border-radius:14px;background:#0067c0;color:#fff;font-weight:800;font-size:18px;text-decoration:none">윈도우 설치 보기</a></div>
+
 <img src="https://keyfream7001.github.io/1in-sajang/media/2026-12-14-claude-eyes-ears/link_fail.jpg" alt="클로드에 인스타 링크를 줬더니 열 수 없다고 답한 화면" style="width:100%;max-width:480px;border-radius:12px">
 
 > 먼저 알아둘 것: 이 도구들은 **내 컴퓨터의 클로드 코드(Claude Code)** 에서 써요. claude.ai 채팅창에서는 안 돼요. 클로드 코드는 유료 구독이 있어야 해요. 도구 자체는 모두 무료 공개 프로그램이에요.
@@ -26,7 +28,7 @@ insta: "제발 릴스 링크 그냥 주지 마세요"
 | 듣기 | earshot — 효과음·음악·무음 구간을 초 단위로 듣기 | 약 7,100 |
 | 만들기 | OpenMontage — 영상 기획·제작 | — |
 
-> 바로 가기: [맥 설치](#mac) · [윈도우 설치](#windows)
+<div style="display:flex;gap:12px;margin:24px 0"><a href="#mac" style="flex:1;text-align:center;padding:16px 10px;border-radius:14px;background:#111;color:#fff;font-weight:800;font-size:18px;text-decoration:none">맥 설치 보기</a><a href="#windows" style="flex:1;text-align:center;padding:16px 10px;border-radius:14px;background:#0067c0;color:#fff;font-weight:800;font-size:18px;text-decoration:none">윈도우 설치 보기</a></div>
 
 <h2 id="mac">맥 설치</h2>
 
