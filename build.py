@@ -54,7 +54,7 @@ def parse(p):
     return meta, m.group(2).strip()
 
 def to_html(md):
-    out = markdown.markdown(md, extensions=["tables"])
+    out = markdown.markdown(md, extensions=["tables","fenced_code"])
     out = re.sub(r"<li>\[ \]\s*", '<li class="task"><input type="checkbox" aria-label="체크"> ', out)
     out = re.sub(r"<li>\[x\]\s*", '<li class="task"><input type="checkbox" checked aria-label="체크"> ', out)
     out = out.replace("<p><em>", '<p class="note"><em>', 1) if "<p><em>" in out else out
