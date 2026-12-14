@@ -1,8 +1,8 @@
 ---
-title: "클로드에 눈과 귀 달기 — 맥에서 영상 분석 도구 5개 설치하는 법"
+title: "클로드에 눈과 귀 달기 — 영상 분석 도구 5개 설치하는 법 (맥·윈도우)"
 date: 2026-12-14
 slug: claude-eyes-ears
-summary: 클로드한테 릴스 링크만 주면 영상을 못 봐요. 무료 오픈소스 5개(yt-dlp, Agent Reach, watch, earshot, OpenMontage)를 맥에 깔아서 클로드 코드가 영상을 보고 듣게 만드는 법. 복사해서 붙여넣는 명령어와 확인 방법까지. 2026년 12월 14일 기준.
+summary: 클로드한테 릴스 링크만 주면 영상을 못 봐요. 무료 오픈소스 5개(yt-dlp, Agent Reach, watch, earshot, OpenMontage)를 맥이나 윈도우에 깔아서 클로드 코드가 영상을 보고 듣게 만드는 법. 복사해서 붙여넣는 명령어와 확인 방법까지. 2026년 12월 14일 기준.
 insta: "제발 릴스 링크 그냥 주지 마세요"
 ---
 
@@ -10,7 +10,7 @@ insta: "제발 릴스 링크 그냥 주지 마세요"
 
 <img src="https://keyfream7001.github.io/1in-sajang/media/2026-12-14-claude-eyes-ears/link_fail.jpg" alt="클로드에 인스타 링크를 줬더니 열 수 없다고 답한 화면" style="width:100%;max-width:480px;border-radius:12px">
 
-> 먼저 알아둘 것: 이 도구들은 **맥의 클로드 코드(Claude Code)** 에서 써요. claude.ai 채팅창에서는 안 돼요. 클로드 코드는 유료 구독이 있어야 해요. 도구 자체는 모두 무료 공개 프로그램이에요.
+> 먼저 알아둘 것: 이 도구들은 **내 컴퓨터의 클로드 코드(Claude Code)** 에서 써요. claude.ai 채팅창에서는 안 돼요. 클로드 코드는 유료 구독이 있어야 해요. 도구 자체는 모두 무료 공개 프로그램이에요.
 
 ## 왜 필요하냐면
 
@@ -26,7 +26,11 @@ insta: "제발 릴스 링크 그냥 주지 마세요"
 | 듣기 | earshot — 효과음·음악·무음 구간을 초 단위로 듣기 | 약 7,100 |
 | 만들기 | OpenMontage — 영상 기획·제작 | — |
 
-## 설치 전에 확인
+> 바로 가기: [맥 설치](#mac) · [윈도우 설치](#windows)
+
+<h2 id="mac">맥 설치</h2>
+
+### 설치 전에 확인
 
 터미널(응용 프로그램 → 유틸리티 → 터미널)을 열고 아래를 붙여넣어요. 전부 버전이 나오면 통과예요.
 
@@ -43,7 +47,7 @@ brew install python node ffmpeg git uv
 - Homebrew(brew)가 없으면 [brew.sh](https://brew.sh) 첫 화면의 설치 줄을 먼저 실행하세요. 이때만 맥 비밀번호를 물어요.
 - `claude` 가 없으면 클로드 코드부터 설치하세요.
 
-## 설치 (블록 하나씩 붙여넣기)
+### 설치 (블록 하나씩 붙여넣기)
 
 **1) yt-dlp — 받기**
 
@@ -89,17 +93,93 @@ cd ~/Documents && git clone https://github.com/calesthio/OpenMontage.git && cd O
 
 `make` 가 없다고 나오면 뜨는 창에서 "설치"를 누르세요(개발자 도구).
 
-## 잘 깔렸는지 확인
+### 잘 깔렸는지 확인
 
 ```
 yt-dlp --version; agent-reach version; claude plugin list | grep -i watch; earshot --version; ls ~/Documents/OpenMontage | head -3
+```
+
+
+<h2 id="windows">윈도우 설치</h2>
+
+> 저는 맥에서 직접 깔아 봤고, 윈도우는 각 프로젝트 안내대로 정리한 거예요. 막히면 아래 [잘 안 될 때](#trouble)를 보세요.
+
+**PowerShell**(시작 → "PowerShell" 검색)을 열고 블록 하나씩 붙여넣어요. 설치 중 "변경을 허용할까요?" 창이 뜨면 "예"를 누르세요.
+
+### 설치 전에 확인
+
+```
+python --version; node --version; ffmpeg -version | Select-Object -First 1; git --version; uv --version; claude --version
+```
+
+없는 게 있으면 winget으로 깔아요. (Python 3.10 이상, Node.js 22 이상)
+
+```
+winget install --id Python.Python.3.12 --exact
+winget install --id OpenJS.NodeJS.LTS --exact
+winget install --id Gyan.FFmpeg --exact
+winget install --id Git.Git --exact
+winget install --id astral-sh.uv --exact
+```
+
+깔고 나면 PowerShell 창을 닫고 새로 여세요. `claude` 가 없으면 클로드 코드부터 설치하세요.
+
+### 설치
+
+**1) yt-dlp — 받기**
+
+```
+winget install --id yt-dlp.yt-dlp --exact
+winget install --id DenoLand.Deno --exact
+```
+
+**2) Agent Reach — 찾기** (PyPI의 agent-reach는 다른 프로젝트예요)
+
+```
+uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+uv tool update-shell
+```
+
+↑ PowerShell 창을 닫고 새로 연 뒤:
+
+```
+agent-reach setup
+```
+
+**3) watch — 보기**
+
+```
+claude plugin marketplace add bradautomates/claude-video
+claude plugin install watch@claude-video
+```
+
+**4) earshot — 듣기**
+
+```
+npx skills add Leonxlnx/earshot -g -a claude-code -y
+uv tool install "earshot[listen] @ git+https://github.com/Leonxlnx/earshot"
+earshot doctor --fetch
+```
+
+**5) OpenMontage — 만들기**
+
+```
+cd $HOME\Documents; git clone https://github.com/calesthio/OpenMontage.git; cd OpenMontage
+```
+
+윈도우에는 보통 `make` 가 없어요. [OpenMontage 깃허브](https://github.com/calesthio/OpenMontage) 첫 화면(README)의 **Windows PowerShell** 설치 줄을 그대로 붙여넣으세요.
+
+### 잘 깔렸는지 확인
+
+```
+yt-dlp --version; agent-reach version; claude plugin list | Select-String watch; earshot --version; Get-ChildItem $HOME\Documents\OpenMontage | Select-Object -First 3
 ```
 
 <img src="https://keyfream7001.github.io/1in-sajang/media/2026-12-14-claude-eyes-ears/install_log.jpg" alt="설치 기록 화면" style="width:100%;max-width:480px;border-radius:12px">
 
 ## 이렇게 써요
 
-터미널에서 `claude` 를 치거나 클로드 데스크톱 앱의 Code에서:
+터미널(윈도우는 PowerShell)에서 `claude` 를 치거나 클로드 데스크톱 앱의 Code에서:
 
 ```
 /watch [영상 주소 또는 내 컴퓨터의 영상 파일] 이 영상을 초 단위 표로 정리해 줘. 시간 | 화면 | 자막 | 말 | 소리(효과음 위치) | 컷 전환. 소리는 earshot으로 들어 줘.
@@ -115,11 +195,13 @@ yt-dlp --version; agent-reach version; claude plugin list | grep -i watch; earsh
 - 형식(훅·구조·컷 리듬)은 배워도 되지만 대사·편집을 그대로 베끼지 마세요.
 - 설치 명령은 각 프로젝트 깃허브 안내를 맥에 맞게 정리한 거예요. 업데이트되면 바뀔 수 있으니 안 되면 각 깃허브 첫 화면을 확인하세요: [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [Agent Reach](https://github.com/Panniantong/Agent-Reach) · [watch](https://github.com/bradautomates/claude-video) · [earshot](https://github.com/Leonxlnx/earshot) · [OpenMontage](https://github.com/calesthio/OpenMontage)
 
-## 잘 안 될 때
+<h2 id="trouble">잘 안 될 때</h2>
 
 | 증상 | 해결 |
 |---|---|
 | `command not found: agent-reach` | 터미널을 닫고 새로 열기 (`uv tool update-shell` 다음에 필요) |
 | `externally-managed-environment` 에러 | pip 대신 위의 `uv tool install` 줄로 |
 | `claude: command not found` | 클로드 코드를 먼저 설치 |
+| 윈도우에서 명령을 못 찾는다고 나옴 | 설치 후 PowerShell 창을 닫고 새로 열기 |
+| 윈도우 `make` 없음 | OpenMontage README의 Windows PowerShell 줄 사용 |
 | 인스타 영상이 안 받아짐 | 로그인 필요한 영상이에요. 내 화면 녹화 파일을 `/watch` 에 넣으세요 |
