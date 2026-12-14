@@ -105,7 +105,7 @@ yt-dlp --version; agent-reach version; claude plugin list | grep -i watch; earsh
 /watch [영상 주소 또는 내 컴퓨터의 영상 파일] 이 영상을 초 단위 표로 정리해 줘. 시간 | 화면 | 자막 | 말 | 소리(효과음 위치) | 컷 전환. 소리는 earshot으로 들어 줘.
 ```
 
-제가 221만 회 터진 37초 릴스를 이렇게 뜯어봤더니 컷 약 20번, 또렷한 효과음 15~20번이 나왔어요. 컷의 96%에 효과음이 0.1초 안으로 붙어 있었고요. 이걸 보고 제 편집 리듬을 바꿨어요.
+제가 221만 회 터진 37초 릴스를 이렇게 뜯어봤더니 컷 약 20번, 또렷한 효과음 15~20번이 나왔어요. 컷이 바뀌는 순간마다 소리가 0.1초 안으로 딱 맞춰져 있었고요. 이걸 보고 제 편집 리듬을 바꿨어요.
 
 <img src="https://keyfream7001.github.io/1in-sajang/media/2026-12-14-claude-eyes-ears/analysis_table.jpg" alt="초 단위 분석 표" style="width:100%;max-width:480px;border-radius:12px">
 
