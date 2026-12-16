@@ -63,7 +63,7 @@ tr:last-child td{border-bottom:0}
 thead th{background:var(--ink);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
 thead th:first-child{background:#23262D}
 tbody td:first-child{font-weight:800;color:var(--ink);background:#FCFBF7;white-space:nowrap}
-tbody tr:hover td{background:#FFFCF0}
+tbody tr:hover td:not(:first-child){background:#FFFCF0}
 td a{color:var(--gold-ink);font-weight:700}
 
 /* mobile: every table row becomes a labelled card */
@@ -76,7 +76,7 @@ td a{color:var(--gold-ink);font-weight:700}
   tr{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;box-shadow:var(--shadow);overflow:hidden}
   tbody td{border-bottom:1px solid var(--soft);padding:12px 18px;font-size:16px;display:grid;grid-template-columns:5.2em 1fr;gap:12px}
   tbody td::before{content:attr(data-label);font-size:13px;font-weight:800;color:var(--mute);padding-top:2px}
-  tbody td:first-child{display:block;background:var(--ink);color:#fff;font-size:17px;white-space:normal}
+  tbody td:first-child,tbody tr:hover td:first-child{display:block;background:var(--ink);color:#fff;font-size:17px;white-space:normal}
   tbody td:first-child::before{display:none}
   tbody td:first-child strong{color:var(--gold)}
   tbody td:empty{display:none}

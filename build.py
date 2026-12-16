@@ -30,7 +30,7 @@ def page(title, desc, body, url, og_type="website"):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/{AVATAR}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="{SITE}/assets/site.css?v=4">
+<link rel="stylesheet" href="{SITE}/assets/site.css?v=5">
 <!-- AdSense 승인 후 여기에 스크립트 추가 -->
 </head>
 <body>
