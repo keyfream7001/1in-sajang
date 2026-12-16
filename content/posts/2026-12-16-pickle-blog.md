@@ -6,6 +6,8 @@ summary: AI 비서 피클한테 "블로그 써 줘"라고 시켜서 매일 아�
 insta: "매일 아침 7시, 블로그 글이 임시저장돼 있어요"
 ---
 
+> 📌 **피클에서 네이버 로그인이 막힌다면** → [클로드 + Aside 브라우저로 옮기는 방법](../claude-blog/)을 보세요.
+
 캐러셀에서 말씀드린 세팅법이에요. 저도 처음엔 **피클한테 말로 시키는 것**부터 시작했어요. 코드나 프로그램 설치 없이 대화로 시키면 돼요.
 
 <div class="btns"><a class="btn-lg" href="https://pickle.com/i/D3LGW3YH8CW7"><span>●</span> 제 피클 초대링크로 시작하기</a><a class="btn-lg" href="../../pickle-codes/"><span>●</span> 피클 초대링크 나눔판</a></div>
