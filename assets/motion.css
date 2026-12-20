@@ -18,3 +18,21 @@ body>header{transition:box-shadow .25s ease,background-color .25s ease}
 body>header.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @keyframes softfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .mv .intro.hero .who img{animation:softfloat 5s ease-in-out infinite}
+/* 가격: 정가 -> 취소선 -> 할인가 (.pr 이 화면에 들어오면 .go) */
+.mv .pr .pr-old::after{transform:scaleX(0);transition:transform .5s cubic-bezier(.3,.7,.2,1) .45s}
+.mv .pr.go .pr-old::after{transform:scaleX(1)}
+.mv .pr .pr-new{opacity:0}
+.mv .pr.go .pr-new{animation:prpop .5s cubic-bezier(.2,.9,.3,1) 1.05s both}
+@keyframes prpop{0%{opacity:0;transform:scale(1.25)}55%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+.mv .pr .pr-new{transform-origin:left center}
+/* 통계 "승인 2번": 2가 날아와 꽝 */
+.mv [data-slam] .slam{opacity:0;transform:translateY(-16px) scale(3);filter:blur(6px)}
+.mv [data-slam].go .slam{animation:slam .6s cubic-bezier(.5,0,.8,.4) both}
+@keyframes slam{0%{opacity:0;transform:translateY(-16px) scale(3);filter:blur(6px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  50%{opacity:1;transform:translateY(0) scale(.9);filter:blur(0);animation-timing-function:ease-out}100%{opacity:1;transform:none;filter:none}}
+.mv .slamgo{animation:slambox .3s ease-out .3s both}
+@keyframes slambox{0%{translate:0 0;box-shadow:0 0 0 0 rgba(214,255,64,0)}25%{translate:-3px 1px;box-shadow:0 0 0 2px rgba(214,255,64,.85)}55%{translate:3px -1px}80%{translate:-1px 0;box-shadow:0 0 0 1px rgba(214,255,64,.3)}100%{translate:0 0;box-shadow:0 0 0 0 rgba(214,255,64,0)}}
+/* 히어로 "두 번": 도장 */
+.mv .stamp{opacity:0;transform:scale(1.6)}
+.mv .stamp.go{animation:stamp .4s cubic-bezier(.4,0,.6,1) .8s both}
+@keyframes stamp{0%{opacity:0;transform:scale(1.6)}70%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}
