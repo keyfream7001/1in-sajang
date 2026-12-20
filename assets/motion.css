@@ -1,0 +1,20 @@
+/* 움직임 공통 (motion.js 가 html 에 .mv 를 붙였을 때만 적용) */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mv .rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.mv .rv.rv-h{transform:translateY(14px)}
+.mv .rv.rv-row{transform:translateX(-12px)}
+.mv .rv.rv-img{transform:translateY(18px) scale(.965)}
+.mv .rv.in{opacity:1;transform:none}
+.mv .cu{font-variant-numeric:tabular-nums}
+.mv .pt{background-image:linear-gradient(transparent 62%,rgba(214,255,64,.32) 62%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size .7s cubic-bezier(.2,.7,.2,1) .25s}
+.mv .pt.on{background-size:100% 100%}
+.mv a.btn,.mv .card,.mv .rows a,.mv .chip{transition:transform .18s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+.mv a.btn:hover{transform:translateY(-2px)}
+.mv a.btn:active,.mv .card:active{transform:scale(.98)}
+.mv .card:hover{transform:translateY(-3px)}
+.mv .rows a:hover{transform:translateX(4px)}
+body>header{transition:box-shadow .25s ease,background-color .25s ease}
+body>header.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@keyframes softfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mv .intro.hero .who img{animation:softfloat 5s ease-in-out infinite}
