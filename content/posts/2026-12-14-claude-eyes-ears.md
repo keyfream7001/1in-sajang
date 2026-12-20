@@ -2,6 +2,7 @@
 title: "클로드에 눈과 귀 달기 — 영상 분석 도구 5개 설치하는 법 (맥·윈도우)"
 date: 2026-12-14
 slug: claude-eyes-ears
+category: AI 자동화
 summary: 클로드한테 릴스 링크만 주면 영상을 못 봐요. 무료 오픈소스 5개(yt-dlp, Agent Reach, watch, earshot, OpenMontage)를 맥이나 윈도우에 깔아서 클로드 코드가 영상을 보고 듣게 만드는 법. 복사해서 붙여넣는 명령어와 확인 방법까지. 2026년 12월 14일 기준.
 insta: "제발 릴스 링크 그냥 주지 마세요"
 ---

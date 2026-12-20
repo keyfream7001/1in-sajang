@@ -2,6 +2,7 @@
 title: 월말 증빙 점검표
 date: 2026-11-15
 slug: expense-receipts-checklist
+category: 돈·세금
 summary: 1인 사업자가 놓치기 쉬운 경비 증빙을 매달 말일 10분 안에 점검하는 1페이지 체크리스트입니다.
 insta: 이 영수증 버리면 세금 더 내요
 ---

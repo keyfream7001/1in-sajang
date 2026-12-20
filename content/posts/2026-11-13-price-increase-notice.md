@@ -2,6 +2,7 @@
 title: 가격 인상 안내 문구 3종 + 올리기 전 체크리스트
 date: 2026-11-13
 slug: price-increase-notice
+category: 가격·일
 summary: 가격을 올려야 하는데 손님에게 미안해 미루고 있다면, 이 체크리스트로 준비하고 상황별 안내 문구를 골라 쓰세요.
 insta: 가격 인상, 미안할 일 아니에요
 ---

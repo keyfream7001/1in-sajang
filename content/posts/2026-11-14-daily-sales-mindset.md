@@ -2,6 +2,7 @@
 title: 주간 매출 멘탈 기록표
 date: 2026-11-14
 slug: daily-sales-mindset
+category: 가격·일
 summary: 하루 매출에 흔들리지 않도록 일주일 단위로 매출과 이유를 함께 적고, 내 손익분기선과 비교하는 1페이지 기록표입니다.
 insta: 매출에 멘탈 맡긴 사장님께
 ---

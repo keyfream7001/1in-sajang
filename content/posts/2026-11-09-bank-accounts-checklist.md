@@ -2,6 +2,7 @@
 title: 1인 사장 통장 나누기 체크리스트
 date: 2026-11-09
 slug: bank-accounts-checklist
+category: 돈·세금
 summary: 매출 통장 하나로 다 쓰면 세금·원가·생활비가 섞여 남는 돈이 안 보여요. 통장 4개로 나누는 법과 월말 점검표.
 insta: 매출 터졌는데 통장은 왜 비어 있을까
 ---

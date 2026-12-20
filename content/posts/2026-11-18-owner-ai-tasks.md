@@ -2,6 +2,7 @@
 title: 사장님 AI 부탁 문장 5종
 date: 2026-11-18
 slug: owner-ai-tasks
+category: AI 자동화
 summary: AI가 어려운 사장님이 오늘 바로 복사해 쓸 수 있는 부탁 문장 5개와, 무엇을 맡길지 고르는 체크리스트입니다. [ ] 부분만 내 가게 내용으로 바꾸세요.
 insta: AI 어려운 사장님께
 ---
