@@ -4,13 +4,16 @@
 사용: pip install markdown && python3 build.py
 글 머리(front matter): title, date(YYYY-MM-DD), slug(영문), category, summary, insta(선택), promo(선택: cardnews)
 """
-import pathlib, re, html, datetime
+import pathlib, re, html, datetime, os, sys, shutil
 import markdown
 
-SITE = "https://keyfream7001.github.io/1in-sajang"
+OLD_SITE = "https://keyfream7001.github.io/1in-sajang"  # 깃허브 주소(되돌릴 때 기준)
+SITE = os.environ.get("SITE_URL", OLD_SITE).rstrip("/")  # Cloudflare: SITE_URL=https://새도메인
 NAME = "1인사장"
 INSTA = "https://www.instagram.com/1in.sajang/"
 ROOT = pathlib.Path(__file__).parent
+OUT = pathlib.Path(sys.argv[sys.argv.index("--out") + 1]).resolve() if "--out" in sys.argv else ROOT
+SKIP = {".git", "content", "build.py", "README.md", "requirements.txt", ".nojekyll"}
 AVATAR = "assets/avatar_lime.jpg"
 
 CSS = ""  # styles live in assets/site.css
@@ -121,6 +124,9 @@ def card(m, big=False):
             f'<h3>{html.escape(m["title"])}</h3><p>{html.escape(m.get("summary",""))}</p><time datetime="{m["date"]}">{m["date"]}</time></a></li>')
 
 def main():
+    if OUT != ROOT:  # 배포본 따로 만들기: 정적 파일 복사
+        if OUT.exists(): shutil.rmtree(OUT)
+        shutil.copytree(ROOT, OUT, ignore=lambda d, names: [n for n in names if pathlib.Path(d) == ROOT and (n in SKIP or (ROOT / n).resolve() == OUT)])
     posts = []
     for p in sorted((ROOT / "content/posts").glob("*.md")):
         meta, md = parse(p)
@@ -151,7 +157,7 @@ def main():
         related = ""
         if rel:
             related = f'<section class="related"><h2>같이 보면 좋은 자료</h2><ul class="cards">{"".join(card(m) for m in rel)}</ul></section>'
-        d = ROOT / "posts" / slug; d.mkdir(parents=True, exist_ok=True)
+        d = OUT / "posts" / slug; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(f'{meta["title"]} | {NAME}', meta.get("summary", ""), art + tail_html + related, url, "article"), encoding="utf-8")
 
     # home
@@ -166,19 +172,24 @@ def main():
         secs += (f'<section class="shelf"><div class="sechead"><h2 class="sec">{n}<em>{counts[k]}</em></h2><a class="more" href="{SITE}/category/{k}/">전체 보기 →</a></div>'
                  f'<p class="secdesc">{CAT_DESC[k]}</p><ul class="rows">{rows}</ul></section>')
     home = hero + chips(None, counts, total) + featured + f'<div class="shelves">{secs}</div>' + promo()
-    (ROOT / "index.html").write_text(page(f"{NAME} 자료실 | AI·인스타 노트", "혼자 일하는 사장의 AI·인스타 노트. 직접 해 본 세팅법과 체크리스트 자료실.", home, f"{SITE}/"), encoding="utf-8")
+    (OUT / "index.html").write_text(page(f"{NAME} 자료실 | AI·인스타 노트", "혼자 일하는 사장의 AI·인스타 노트. 직접 해 본 세팅법과 체크리스트 자료실.", home, f"{SITE}/"), encoding="utf-8")
 
     # category pages
     for k, n in SHOWN:
         body = (f'<section class="cathead"><h1>{n}</h1><p>{CAT_DESC[k]}</p></section>' + chips(k, counts, total) +
                 f'<ul class="cards">{"".join(card(m) for m in by_cat[k])}</ul>' + promo(small=True))
-        d = ROOT / "category" / k; d.mkdir(parents=True, exist_ok=True)
+        d = OUT / "category" / k; d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(f"{n} | {NAME} 자료실", f"{n} — {CAT_DESC[k]}", body, f"{SITE}/category/{k}/"), encoding="utf-8")
 
     urls = [f"{SITE}/"] + [f"{SITE}/category/{k}/" for k, _ in SHOWN] + [f'{SITE}/posts/{m["slug"]}/' for m in metas if CAT_SLUG[m["category"]] not in HIDDEN]
-    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    print(f"built {total} posts")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    if SITE != OLD_SITE:  # 글 속·손으로 만든 페이지의 옛 주소도 새 주소로
+        for f in OUT.rglob("*"):
+            if f.is_file() and f.suffix in (".html", ".xml", ".txt", ".css", ".js", ".json"):
+                t = f.read_text(encoding="utf-8")
+                if OLD_SITE in t: f.write_text(t.replace(OLD_SITE, SITE), encoding="utf-8")
+    print(f"built {total} posts -> {OUT} ({SITE})")
 
 if __name__ == "__main__":
     main()
