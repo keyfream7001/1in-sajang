@@ -65,7 +65,7 @@ details p,details ul{padding-bottom:18px}details ul{padding-left:1.2em}.faq{marg
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.pick span{display:grid;place-items:center;min-height:76px;border:2px solid #666;border-radius:14px;font-weight:700;font-size:19px}.pick input:checked+span{background:var(--lime);color:#0d0d0d;border-color:var(--lime);font-weight:900}.pick input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
 .chk{display:flex;gap:14px;align-items:center;font-weight:700;background:var(--card);border-radius:14px;padding:16px}.chk input{width:28px;height:28px;accent-color:var(--lime);flex:none;margin:0}
 .mock{background:#fff;color:#0d0d0d;border-radius:16px;padding:18px}.mock small{font-size:14px;color:#555}.mock .r{display:flex;gap:12px;align-items:center;margin-top:8px;font-weight:700}.mock .f{flex:1;border:3px solid #0d0d0d;border-radius:10px;padding:9px 12px;background:var(--lime)}
-.pay{display:grid;gap:12px}#st{font-weight:700;color:var(--lime)}#st:empty{display:none}.dm{color:#fff;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:center}
+.aft{background:var(--lime);color:#0d0d0d;border-radius:20px;padding:22px 20px;scroll-margin:90px 0 24px}.aft[hidden]{display:none}.aft:focus{outline:none}.aft b{display:block;font-size:22px;line-height:1.35;margin-bottom:8px}.aft p{margin:0 0 6px;color:#0d0d0d}.aft a{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border-radius:14px;background:#0d0d0d;color:#fff;font-weight:700;text-decoration:none}.pay{display:grid;gap:12px}#st{font-weight:700;color:var(--lime)}#st:empty{display:none}.dm{color:#fff;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:center}
 .note{color:var(--dim);font-size:16px}footer{border-top:1px solid #333;padding:28px max(5vw,20px);color:var(--dim);font-size:15px}footer a{color:#fff}
 @media(max-width:760px){.two,.proof,.real,.path{grid-template-columns:minmax(0,1fr)}.two{gap:34px}.who{grid-template-columns:minmax(0,1fr);gap:20px}.who img{width:130px}.steps{grid-template-columns:minmax(0,1fr);gap:34px}.shot{aspect-ratio:3/4}.q{aspect-ratio:auto!important}.shot img{object-position:50% 40%}.cap{top:62%;font-size:17px}.hero .btn{width:100%}}
 .tpl{margin-top:48px}.tpl h3{font-size:24px;margin:0 0 18px}.tpl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tpl li{background:#fff;color:#0d0d0d;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:4px}.tpl b{font-size:19px}.tpl span{font-size:15px;color:#555;line-height:1.45}.tpl p{margin:auto 0 0;padding-top:12px;font-size:16px;font-weight:700;line-height:2.05;color:#0d0d0d}.tpl u{text-decoration:none;border:2px dashed #0d0d0d;border-radius:6px;padding:0 7px;color:#555}.tpl .new{background:var(--lime)}.tpl .new span{color:#0d0d0d}@media(max-width:1000px){.tpl ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tpl ol{grid-template-columns:minmax(0,1fr)}}
@@ -121,6 +121,7 @@ details p,details ul{padding-bottom:18px}details ul{padding-left:1.2em}.faq{marg
 <label class="chk" for="ag"><input type="checkbox" id="ag">1월 10일까지 릴스를 못 올리면 보증금은 돌려받지 않고 기부된다는 것에 동의해요</label>
 <div><div class="st">2. 결제할 때 이름 칸에는 인스타 아이디</div><img src="img/pay.jpg" width="830" height="700" loading="lazy" style="border-radius:16px" alt="페이투페이 결제 화면. 이름 칸에 이름 대신 인스타 아이디를 적은 예시"></div>
 <div class="pay"><div class="st" style="margin:0">3. 두 번 나눠 결제하기</div><a class="btn" id="p0" href="#apply">참가비 19,000원 결제</a><a class="btn" id="p1" href="#apply">보증금 30,000원 결제</a><div id="st" role="status"></div></div>
+<div id="aft" class="aft" role="status" tabindex="-1" hidden></div>
 <div><div class="st">4. DM에 “결제했어요” 남기기</div><a class="dm" style="border:2px solid #666;border-radius:14px;text-decoration:none" href="https://ig.me/m/1in.sajang" target="_blank" rel="noopener">인스타 DM 열기</a></div>
 <p class="note">결제를 확인하면 카톡방 링크를 DM으로 보내 드려요. 참가비 결제가 안 되면 10명이 다 찬 것이니, 보증금은 결제하지 말고 DM을 남겨 주세요. 만 19세 이상만 신청할 수 있어요.</p>
 </form></div></section>
@@ -168,9 +169,15 @@ const $=i=>document.getElementById(i),dep=()=>document.querySelector('[name=dep]
 const upd=()=>{$('p1').textContent='보증금 '+(+dep()).toLocaleString('ko-KR')+'원 결제';$('st').textContent=''};
 $('frm').addEventListener('change',upd);upd();
 $('frm').addEventListener('submit',e=>e.preventDefault());
+/* 결제창에서 돌아오면 다음 할 일을 보여 준다 */
+let mem='';const keep=v=>{mem=v;try{sessionStorage.setItem('paid',v)}catch(e){}},left=()=>{let v=mem;try{v=sessionStorage.getItem('paid')||v}catch(e){}return v};
+const back=()=>{const v=left();if(!v||document.hidden)return;keep('');const b=$('aft');
+b.innerHTML=v==='p0'?'<b>참가비 결제를 마치셨나요?</b><p>이제 보증금만 결제하면 돼요. 바로 위의 보증금 버튼을 눌러 주세요.</p>':'<b>두 결제를 모두 마치셨나요?</b><p>1. 아래 버튼을 눌러 DM에 “결제했어요”라고 남겨 주세요.</p><p>2. 결제를 확인하고 참가가 확정되면, 카톡방 초대 링크와 참여 코드를 DM으로 보내 드릴게요.</p><a href="https://ig.me/m/1in.sajang" target="_blank" rel="noopener">DM에 “결제했어요” 남기기</a>';
+b.hidden=false;b.focus({preventScroll:true});b.scrollIntoView({block:'center'})};
+document.addEventListener('visibilitychange',back);window.addEventListener('focus',back);window.addEventListener('pageshow',back);
 const go=(id,key)=>$(id).addEventListener('click',e=>{const u=PAY[key()];
 if(!$('ag').checked){e.preventDefault();$('st').textContent='먼저 위의 동의 칸을 눌러 주세요.';return}
 if(!u){e.preventDefault();$('st').textContent='결제 링크를 준비하고 있어요.';return}
-const a=e.currentTarget;a.href=u;a.target='_blank';a.rel='noopener'});
+const a=e.currentTarget;a.href=u;a.target='_blank';a.rel='noopener';keep(id)});
 go('p0',()=>'fee');go('p1',dep);
 }</script></body></html>
